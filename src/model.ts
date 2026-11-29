@@ -1,3 +1,4 @@
+import { extractCloze, type ClozeSubquestion } from "./cloze.js";
 import { ShowUnits, TextFormat, ToleranceType } from "./enums.js";
 
 type MutableOptions<T, K extends keyof T = never> = Partial<Omit<T, K>>;
@@ -304,9 +305,20 @@ export class Numerical extends Question {
 
 export class Cloze extends Question {
   readonly qtype = "multianswer" as const;
-  constructor(options: MutableOptions<Cloze, "qtype"> = {}) {
+  constructor(
+    options: MutableOptions<Cloze, "qtype" | "extractSubquestions"> = {},
+  ) {
     super(options);
     Object.assign(this, options);
+  }
+  /**
+   * Подвопросы, разобранные из текста вопроса (см. {@link extractCloze}).
+   *
+   * Это метод, а не поле `subquestions`: так называются пары вопроса на
+   * соответствие, и код, который обращается к полю по имени, их не спутает.
+   */
+  extractSubquestions(): ClozeSubquestion[] {
+    return extractCloze(this.questionText.text)[1];
   }
 }
 

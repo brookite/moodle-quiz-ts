@@ -1,0 +1,2 @@
+# Общие с moodle-quiz-python фикстуры: файлы должны совпадать байт в байт.
+tests/fixtures/

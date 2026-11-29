@@ -15,3 +15,8 @@ export class GiftFormatError extends MoodleQuizError {
     this.sourceText = sourceText;
   }
 }
+
+/** Формула calculated-вопроса недопустима или не вычисляется. */
+export class FormulaError extends MoodleQuizError {
+  override readonly name = "FormulaError";
+}

@@ -5,6 +5,11 @@ question banks. Supports **Moodle XML** and **GIFT**, and reproduces the
 behavior of Moodle's PHP formatters, which were used as the source for the
 Python port in the sibling package.
 
+It also reproduces Moodle's **grading rules**: submit a response to a
+question and get the fraction, the state (right / partially right / wrong)
+and the feedback Moodle would give. The grading module has no XML or Node
+dependencies and works in the browser (`moodle-quiz-ts/grading`).
+
 Requires Node.js 20 or newer.
 
 ## Provenance and attribution
@@ -16,10 +21,12 @@ several data-loss quirks noted below).
 
 Ported from:
 
-| Module | Ported from (Moodle, pinned at `v5.2.2`) | Original copyright |
-|---|---|---|
-| `src/xml-format.ts` | [`public/question/format/xml/format.php`](https://github.com/moodle/moodle/blob/v5.2.2/public/question/format/xml/format.php) (`qformat_xml`) | © 1999 onwards Martin Dougiamas ([moodle.com](http://moodle.com)) |
-| `src/gift-format.ts` | [`public/question/format/gift/format.php`](https://github.com/moodle/moodle/blob/v5.2.2/public/question/format/gift/format.php) (`qformat_gift`) | © 2003 Paul Tsuchido Shew |
+| Module               | Ported from (Moodle, pinned at `v5.2.2`)                                                                                                                                                                                                                                                                                                                                                        | Original copyright                                                |
+| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| `src/xml-format.ts`  | [`public/question/format/xml/format.php`](https://github.com/moodle/moodle/blob/v5.2.2/public/question/format/xml/format.php) (`qformat_xml`)                                                                                                                                                                                                                                                   | © 1999 onwards Martin Dougiamas ([moodle.com](http://moodle.com)) |
+| `src/gift-format.ts` | [`public/question/format/gift/format.php`](https://github.com/moodle/moodle/blob/v5.2.2/public/question/format/gift/format.php) (`qformat_gift`)                                                                                                                                                                                                                                                | © 2003 Paul Tsuchido Shew                                         |
+| `src/grading/`       | [`public/question/type/*/question.php`](https://github.com/moodle/moodle/tree/v5.2.2/public/question/type) (`qtype_*_question`), `public/question/type/numerical/questiontype.php` (`qtype_numerical_answer_processor`), `public/question/type/calculated/` (variable substituter, formula validation), `public/question/engine/states.php`, `public/question/behaviour/adaptive/behaviour.php` | © 2009 onwards The Open University and Moodle contributors        |
+| `src/cloze.ts`       | [`public/question/type/multianswer/questiontype.php`](https://github.com/moodle/moodle/blob/v5.2.2/public/question/type/multianswer/questiontype.php) (`qtype_multianswer_extract_question`)                                                                                                                                                                                                    | © 1999 onwards Martin Dougiamas and contributors                  |
 
 Upstream project: https://github.com/moodle/moodle — licensed under the GNU
 General Public License, version 3 or later.
@@ -29,11 +36,11 @@ see [License](#license) below.
 
 ## Features
 
-| Question type                                                                             |   Moodle XML    |      GIFT       |
-| --------------------------------------------------------------------------------------- | :-------------: | :-------------: |
+| Question type                                                                           |  Moodle XML  |     GIFT     |
+| --------------------------------------------------------------------------------------- | :----------: | :----------: |
 | `multichoice`, `truefalse`, `shortanswer`, `numerical`, `match`, `essay`, `description` | read + write | read + write |
-| `multianswer` (cloze)                                                                   | read + write |        —        |
-| `calculated`, `calculatedsimple`, `calculatedmulti`                                     | read + write |        —        |
+| `multianswer` (cloze)                                                                   | read + write |      —       |
+| `calculated`, `calculatedsimple`, `calculatedmulti`                                     | read + write |      —       |
 | `category`                                                                              | read + write | read + write |
 
 Also supported: embedded base64 files, hints, combined feedback, tags,
@@ -137,6 +144,55 @@ console.warn(writer.skipped); // e.g. cloze and calculated
 GIFT export inevitably loses data the format can't represent: attachments,
 hints, combined feedback, and units.
 
+## Grading
+
+```ts
+import { parseXml } from "moodle-quiz-ts";
+import { grade, correctResponse, Attempt } from "moodle-quiz-ts/grading";
+
+const quiz = parseXml(source);
+const question = quiz.byType("multichoice")[0]!;
+
+const result = grade(question, 1); // index into question.answers
+result.state; // "gradedright" | "gradedpartial" | "gradedwrong" | "gaveup" | …
+result.fraction; // 0..1, result.mark = fraction × defaultGrade
+result.feedback.specific; // feedback of the chosen answers
+result.feedback.combined; // correct / partially correct / incorrect feedback
+result.feedback.rightAnswer; // "Paris"
+correctResponse(question); // 0
+```
+
+The same rules as `moodle-quiz-python`, checked against the same fixtures
+(`tests/fixtures/grading-*`): shortanswer takes the _first_ matching
+pattern, numerical answers are tried in order against their tolerance,
+unit penalties, clamping for multiple-response questions, weighted cloze
+parts, calculated variants from the dataset.
+
+| Question                                      | Response                                                                               |
+| --------------------------------------------- | -------------------------------------------------------------------------------------- |
+| `truefalse`                                   | `boolean`                                                                              |
+| `multichoice`, `calculatedmulti`              | `number` (single) or `number[]` (multiple)                                             |
+| `shortanswer`, `essay`                        | `string`                                                                               |
+| `numerical`, `calculated`, `calculatedsimple` | `string` such as `"12,5 cm"`, or `{ answer, unit }` when the unit is chosen separately |
+| `match`                                       | `{ [subquestion index]: choice index in matchChoices(q) }` (or the choice text)        |
+| `multianswer`                                 | `{ [subquestion index]: response }` or an array                                        |
+
+Indexes are 0-based and refer to the model, so shuffling the answers is a
+display concern. The question can be a model instance or plain JSON with the
+same fields (`GradableQuestion`).
+
+- `grade(q, response, { variant, maxMark, decsep, thousandssep })` — for
+  calculated questions `variant` is a dataset item number (default 1) or
+  explicit values `{ a: 2, b: 3 }`; `instantiate(q, n)` returns the
+  substituted texts and computed answers. Formulas are evaluated by a small
+  expression parser (no `eval`).
+- `new Attempt(q, { penalty, maxTries })` — a simplified multi-try attempt:
+  each re-check costs `penalty` (adaptive mode rules), the best result
+  counts, hints from `q.hints` are offered between tries.
+- `checkAnswerKey(q)` — answer keys that do not work as intended: a correct
+  response that does not get 100%, answers shadowed by an earlier one,
+  formulas failing on some dataset items, malformed cloze text.
+
 ## CLI
 
 ```sh
@@ -144,6 +200,9 @@ npx moodle-quiz convert bank.xml bank.gift
 npx moodle-quiz convert bank.gift --to xml
 npx moodle-quiz info bank.xml --list
 npx moodle-quiz convert bank.xml bank.gift --no-strict
+npx moodle-quiz grade bank.xml --question "Capital" --response 0
+npx moodle-quiz grade bank.xml -q "#3" -r '{"answer": "1.25", "unit": "m"}' --json
+npx moodle-quiz grade bank.xml --check
 ```
 
 The `.xml`, `.gift`, and `.txt` extensions determine the format; `--from`

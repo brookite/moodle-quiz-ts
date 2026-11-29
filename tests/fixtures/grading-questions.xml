@@ -1,0 +1,348 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Вопросы для тестов оценивания. Повторяют тестовые вопросы Moodle 5.2
+  (question/type/*/tests/helper.php); ожидаемые результаты — в grading-cases.json.
+  Этот файл и grading-cases.json одинаковы в moodle-quiz-python и moodle-quiz-ts.
+-->
+<quiz>
+  <question type="shortanswer">
+    <name><text>sa_frogtoad</text></name>
+    <questiontext format="html"><text>Name an amphibian: __________</text></questiontext>
+    <generalfeedback format="html"><text>Generalfeedback: frog or toad would have been OK.</text></generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <usecase>0</usecase>
+    <answer fraction="100" format="moodle_auto_format"><text>frog</text>
+      <feedback format="html"><text>Frog is a very good answer.</text></feedback></answer>
+    <answer fraction="80" format="moodle_auto_format"><text>toad</text>
+      <feedback format="html"><text>Toad is an OK good answer.</text></feedback></answer>
+    <answer fraction="0" format="moodle_auto_format"><text>*</text>
+      <feedback format="html"><text>That is a bad answer.</text></feedback></answer>
+  </question>
+
+  <question type="shortanswer">
+    <name><text>sa_escapedwildcards</text></name>
+    <questiontext format="html"><text>How to multiply x by y?</text></questiontext>
+    <usecase>0</usecase>
+    <answer fraction="100" format="moodle_auto_format"><text>x\*y</text>
+      <feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="shortanswer">
+    <name><text>sa_casesensitive</text></name>
+    <questiontext format="html"><text>Chemical symbol of sodium?</text></questiontext>
+    <usecase>1</usecase>
+    <answer fraction="100" format="moodle_auto_format"><text>Na</text>
+      <feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="numerical">
+    <name><text>num_pi</text></name>
+    <questiontext format="html"><text>What is pi to two d.p.?</text></questiontext>
+    <generalfeedback format="html"><text>Generalfeedback: 3.14 is the right answer.</text></generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <answer fraction="100"><text>3.14</text><tolerance>0</tolerance>
+      <feedback format="html"><text>Very good.</text></feedback></answer>
+    <answer fraction="0"><text>3.142</text><tolerance>0.005</tolerance>
+      <feedback format="html"><text>Too accurate.</text></feedback></answer>
+    <answer fraction="0"><text>3.1</text><tolerance>0.05</tolerance>
+      <feedback format="html"><text>Not accurate enough.</text></feedback></answer>
+    <answer fraction="0"><text>3</text><tolerance>0.5</tolerance>
+      <feedback format="html"><text>Not accurate enough.</text></feedback></answer>
+    <answer fraction="0"><text>*</text><tolerance>0</tolerance>
+      <feedback format="html"><text>Completely wrong.</text></feedback></answer>
+    <unitgradingtype>0</unitgradingtype>
+    <unitpenalty>0.2</unitpenalty>
+    <showunits>0</showunits>
+    <unitsleft>0</unitsleft>
+  </question>
+
+  <question type="numerical">
+    <name><text>num_pi_units_optional</text></name>
+    <questiontext format="html"><text>What is pi to two d.p.?</text></questiontext>
+    <answer fraction="100"><text>3.14</text><tolerance>0</tolerance>
+      <feedback format="html"><text>Very good.</text></feedback></answer>
+    <answer fraction="0"><text>3.142</text><tolerance>0.005</tolerance>
+      <feedback format="html"><text>Too accurate.</text></feedback></answer>
+    <answer fraction="0"><text>3.1</text><tolerance>0.05</tolerance>
+      <feedback format="html"><text>Not accurate enough.</text></feedback></answer>
+    <answer fraction="0"><text>3</text><tolerance>0.5</tolerance>
+      <feedback format="html"><text>Not accurate enough.</text></feedback></answer>
+    <answer fraction="0"><text>*</text><tolerance>0</tolerance>
+      <feedback format="html"><text>Completely wrong.</text></feedback></answer>
+    <units>
+      <unit><multiplier>1</multiplier><unit_name>m</unit_name></unit>
+      <unit><multiplier>100</multiplier><unit_name>cm</unit_name></unit>
+    </units>
+    <unitgradingtype>0</unitgradingtype>
+    <unitpenalty>0.2</unitpenalty>
+    <showunits>0</showunits>
+    <unitsleft>0</unitsleft>
+  </question>
+
+  <question type="numerical">
+    <name><text>num_pi_units_graded</text></name>
+    <questiontext format="html"><text>What is pi to two d.p.?</text></questiontext>
+    <answer fraction="100"><text>3.14</text><tolerance>0</tolerance>
+      <feedback format="html"><text>Very good.</text></feedback></answer>
+    <answer fraction="0"><text>3.142</text><tolerance>0.005</tolerance>
+      <feedback format="html"><text>Too accurate.</text></feedback></answer>
+    <answer fraction="0"><text>3.1</text><tolerance>0.05</tolerance>
+      <feedback format="html"><text>Not accurate enough.</text></feedback></answer>
+    <answer fraction="0"><text>3</text><tolerance>0.5</tolerance>
+      <feedback format="html"><text>Not accurate enough.</text></feedback></answer>
+    <answer fraction="0"><text>*</text><tolerance>0</tolerance>
+      <feedback format="html"><text>Completely wrong.</text></feedback></answer>
+    <units>
+      <unit><multiplier>1</multiplier><unit_name>m</unit_name></unit>
+      <unit><multiplier>100</multiplier><unit_name>cm</unit_name></unit>
+    </units>
+    <unitgradingtype>1</unitgradingtype>
+    <unitpenalty>0.2</unitpenalty>
+    <showunits>0</showunits>
+    <unitsleft>0</unitsleft>
+  </question>
+
+  <question type="numerical">
+    <name><text>num_unit</text></name>
+    <questiontext format="html"><text>What is 1 m + 25 cm?</text></questiontext>
+    <answer fraction="100"><text>1.25</text><tolerance>0</tolerance>
+      <feedback format="html"><text>Very good.</text></feedback></answer>
+    <answer fraction="50"><text>1.25</text><tolerance>0.05</tolerance>
+      <feedback format="html"><text>Vaguely right.</text></feedback></answer>
+    <answer fraction="0"><text>*</text><tolerance>0</tolerance>
+      <feedback format="html"><text>Completely wrong.</text></feedback></answer>
+    <units>
+      <unit><multiplier>1</multiplier><unit_name>m</unit_name></unit>
+      <unit><multiplier>100</multiplier><unit_name>cm</unit_name></unit>
+    </units>
+    <unitgradingtype>1</unitgradingtype>
+    <unitpenalty>0.5</unitpenalty>
+    <showunits>2</showunits>
+    <unitsleft>0</unitsleft>
+  </question>
+
+  <question type="numerical">
+    <name><text>num_currency</text></name>
+    <questiontext format="html"><text>What is $666 + $666?</text></questiontext>
+    <answer fraction="100"><text>1332</text><tolerance>0</tolerance>
+      <feedback format="html"><text>Very good.</text></feedback></answer>
+    <answer fraction="0"><text>*</text><tolerance>0</tolerance>
+      <feedback format="html"><text>Wrong.</text></feedback></answer>
+    <units>
+      <unit><multiplier>1</multiplier><unit_name>$</unit_name></unit>
+    </units>
+    <unitgradingtype>2</unitgradingtype>
+    <unitpenalty>0.2</unitpenalty>
+    <showunits>0</showunits>
+    <unitsleft>1</unitsleft>
+  </question>
+
+  <question type="multichoice">
+    <name><text>mc_multi</text></name>
+    <questiontext format="html"><text>Which are the odd numbers?</text></questiontext>
+    <generalfeedback format="html"><text>The odd numbers are One and Three.</text></generalfeedback>
+    <single>false</single>
+    <shuffleanswers>false</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Well done!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text>Parts, but only parts, of your response are correct.</text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>That is not right at all.</text></incorrectfeedback>
+    <shownumcorrect/>
+    <answer fraction="50" format="html"><text>A</text>
+      <feedback format="html"><text>A is odd.</text></feedback></answer>
+    <answer fraction="-100" format="html"><text>B</text>
+      <feedback format="html"><text>B is even.</text></feedback></answer>
+    <answer fraction="50" format="html"><text>C</text>
+      <feedback format="html"><text>C is odd.</text></feedback></answer>
+    <answer fraction="0" format="html"><text>D</text>
+      <feedback format="html"><text>D is even.</text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>mc_single</text></name>
+    <questiontext format="html"><text>Which is the capital of France?</text></questiontext>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Well done!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>That is not right at all.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text>&lt;p&gt;Paris&lt;/p&gt;</text>
+      <feedback format="html"><text>Yes.</text></feedback></answer>
+    <answer fraction="-50" format="html"><text>Lyon</text>
+      <feedback format="html"><text>No, and it costs you.</text></feedback></answer>
+    <answer fraction="0" format="html"><text>Nice</text>
+      <feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="truefalse">
+    <name><text>tf_true</text></name>
+    <questiontext format="html"><text>The answer is true.</text></questiontext>
+    <answer fraction="100" format="moodle_auto_format"><text>true</text>
+      <feedback format="html"><text>This is the right answer.</text></feedback></answer>
+    <answer fraction="0" format="moodle_auto_format"><text>false</text>
+      <feedback format="html"><text>This is the wrong answer.</text></feedback></answer>
+  </question>
+
+  <question type="matching">
+    <name><text>match_foursubq</text></name>
+    <questiontext format="html"><text>Classify the animals.</text></questiontext>
+    <generalfeedback format="html"><text>Frogs and toads are amphibians, the others are mammals.</text></generalfeedback>
+    <shuffleanswers>true</shuffleanswers>
+    <correctfeedback format="html"><text>Well done!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text>Parts, but only parts, of your response are correct.</text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>That is not right at all.</text></incorrectfeedback>
+    <shownumcorrect/>
+    <subquestion format="html"><text>Dog</text><answer><text>Mammal</text></answer></subquestion>
+    <subquestion format="html"><text>Frog</text><answer><text>Amphibian</text></answer></subquestion>
+    <subquestion format="html"><text>Toad</text><answer><text>Amphibian</text></answer></subquestion>
+    <subquestion format="html"><text>Cat</text><answer><text>Mammal</text></answer></subquestion>
+    <subquestion format="html"><text></text><answer><text>Insect</text></answer></subquestion>
+  </question>
+
+  <question type="cloze">
+    <name><text>cloze_twosubq</text></name>
+    <questiontext format="html"><text>Complete this opening line of verse: "The {1:SHORTANSWER:Dog#Wrong, silly!~=Owl#Well done!~*#Wrong answer} and the {1:MULTICHOICE:Bow-wow#You seem to have a dog obsessions!~Wiggly worm#Now you are just being ridiculous!~=Pussy-cat#Well done!} went to sea".</text></questiontext>
+    <generalfeedback format="html"><text>General feedback: It's from "The Owl and the Pussy-cat" by Lear: "The owl and the pussycat went to sea</text></generalfeedback>
+    <penalty>0.3333333</penalty>
+  </question>
+
+  <question type="cloze">
+    <name><text>cloze_zeroweight</text></name>
+    <questiontext format="html"><text>Optional question: {0:SHORTANSWER:~%0%Input box~%100%*}.</text></questiontext>
+  </question>
+
+  <question type="cloze">
+    <name><text>cloze_mixed</text></name>
+    <questiontext format="html"><text>Pi is {2:NM:=3.14:0.01#Good~%50%3.1:0.1#Close}; pick the odd numbers: {1:MR:=One~Two~=Three}; capital: {1:SAC:=Paris~%50%paris}.</text></questiontext>
+  </question>
+
+  <question type="calculated">
+    <name><text>calc_sum</text></name>
+    <questiontext format="html"><text>What is {a} + {b}?</text></questiontext>
+    <generalfeedback format="html"><text>Generalfeedback: {={a} + {b}} is the right answer.</text></generalfeedback>
+    <synchronize>0</synchronize>
+    <single>0</single>
+    <answernumbering>abc</answernumbering>
+    <shuffleanswers>0</shuffleanswers>
+    <answer fraction="100"><text>{a} + {b}</text><tolerance>0</tolerance><tolerancetype>2</tolerancetype>
+      <correctanswerformat>1</correctanswerformat><correctanswerlength>2</correctanswerlength>
+      <feedback format="html"><text>Very good.</text></feedback></answer>
+    <answer fraction="0"><text>{a} - {b}</text><tolerance>0</tolerance><tolerancetype>2</tolerancetype>
+      <correctanswerformat>1</correctanswerformat><correctanswerlength>2</correctanswerlength>
+      <feedback format="html"><text>Add. not subtract!.</text></feedback></answer>
+    <answer fraction="0"><text>*</text><tolerance>0</tolerance><tolerancetype>2</tolerancetype>
+      <correctanswerformat>1</correctanswerformat><correctanswerlength>2</correctanswerlength>
+      <feedback format="html"><text>Completely wrong.</text></feedback></answer>
+    <unitgradingtype>0</unitgradingtype>
+    <unitpenalty>0</unitpenalty>
+    <showunits>3</showunits>
+    <unitsleft>0</unitsleft>
+    <dataset_definitions>
+      <dataset_definition>
+        <status><text>private</text></status><name><text>a</text></name><type>calculated</type>
+        <distribution><text>uniform</text></distribution><minimum><text>1</text></minimum>
+        <maximum><text>31</text></maximum><decimals><text>0</text></decimals>
+        <itemcount>4</itemcount>
+        <dataset_items>
+          <dataset_item><number>1</number><value>1</value></dataset_item>
+          <dataset_item><number>2</number><value>3</value></dataset_item>
+          <dataset_item><number>3</number><value>3</value></dataset_item>
+          <dataset_item><number>4</number><value>31</value></dataset_item>
+        </dataset_items>
+        <number_of_items>4</number_of_items>
+      </dataset_definition>
+      <dataset_definition>
+        <status><text>private</text></status><name><text>b</text></name><type>calculated</type>
+        <distribution><text>uniform</text></distribution><minimum><text>0</text></minimum>
+        <maximum><text>5</text></maximum><decimals><text>5</text></decimals>
+        <itemcount>4</itemcount>
+        <dataset_items>
+          <dataset_item><number>1</number><value>5</value></dataset_item>
+          <dataset_item><number>2</number><value>4</value></dataset_item>
+          <dataset_item><number>3</number><value>0.01416</value></dataset_item>
+          <dataset_item><number>4</number><value>0.01416</value></dataset_item>
+        </dataset_items>
+        <number_of_items>4</number_of_items>
+      </dataset_definition>
+    </dataset_definitions>
+  </question>
+
+  <question type="calculated">
+    <name><text>calc_sum_sigfig</text></name>
+    <questiontext format="html"><text>What is {a} + {b}?</text></questiontext>
+    <answer fraction="100"><text>{a} + {b}</text><tolerance>0.01</tolerance><tolerancetype>1</tolerancetype>
+      <correctanswerformat>2</correctanswerformat><correctanswerlength>2</correctanswerlength>
+      <feedback format="html"><text>Answer: {={a}+{b}}.</text></feedback></answer>
+    <unitgradingtype>0</unitgradingtype>
+    <unitpenalty>0</unitpenalty>
+    <showunits>3</showunits>
+    <unitsleft>0</unitsleft>
+    <dataset_definitions>
+      <dataset_definition>
+        <status><text>private</text></status><name><text>a</text></name><type>calculated</type>
+        <distribution><text>uniform</text></distribution><minimum><text>1</text></minimum>
+        <maximum><text>31</text></maximum><decimals><text>0</text></decimals>
+        <itemcount>2</itemcount>
+        <dataset_items>
+          <dataset_item><number>1</number><value>1</value></dataset_item>
+          <dataset_item><number>2</number><value>3</value></dataset_item>
+        </dataset_items>
+        <number_of_items>2</number_of_items>
+      </dataset_definition>
+      <dataset_definition>
+        <status><text>private</text></status><name><text>b</text></name><type>calculated</type>
+        <distribution><text>uniform</text></distribution><minimum><text>0</text></minimum>
+        <maximum><text>5</text></maximum><decimals><text>5</text></decimals>
+        <itemcount>2</itemcount>
+        <dataset_items>
+          <dataset_item><number>1</number><value>5</value></dataset_item>
+          <dataset_item><number>2</number><value>0.01416</value></dataset_item>
+        </dataset_items>
+        <number_of_items>2</number_of_items>
+      </dataset_definition>
+    </dataset_definitions>
+  </question>
+
+  <question type="essay">
+    <name><text>essay_limits</text></name>
+    <questiontext format="html"><text>Describe your day in 3 to 5 words.</text></questiontext>
+    <responseformat>plain</responseformat>
+    <responserequired>1</responserequired>
+    <responsefieldlines>5</responsefieldlines>
+    <minwordlimit>3</minwordlimit>
+    <maxwordlimit>5</maxwordlimit>
+    <attachments>0</attachments>
+    <attachmentsrequired>0</attachmentsrequired>
+  </question>
+
+  <question type="description">
+    <name><text>description</text></name>
+    <questiontext format="html"><text>Read the following questions carefully.</text></questiontext>
+  </question>
+  <question type="shortanswer">
+    <name><text>sa_shadowed</text></name>
+    <questiontext format="html"><text>Capital of France?</text></questiontext>
+    <usecase>0</usecase>
+    <answer fraction="50" format="moodle_auto_format"><text>paris</text>
+      <feedback format="html"><text></text></feedback></answer>
+    <answer fraction="100" format="moodle_auto_format"><text>Paris</text>
+      <feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="numerical">
+    <name><text>num_shadowed</text></name>
+    <questiontext format="html"><text>Pi?</text></questiontext>
+    <answer fraction="50"><text>3</text><tolerance>0.5</tolerance>
+      <feedback format="html"><text></text></feedback></answer>
+    <answer fraction="100"><text>3.14</text><tolerance>0</tolerance>
+      <feedback format="html"><text></text></feedback></answer>
+    <showunits>3</showunits>
+  </question>
+
+  <question type="cloze">
+    <name><text>cloze_broken</text></name>
+    <questiontext format="html"><text>{1:MC:only} and {1:NM:=abc}</text></questiontext>
+  </question>
+</quiz>
